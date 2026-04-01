@@ -1,0 +1,147 @@
+.heatmap-container {
+  margin-top: 2rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.heatmap-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.heatmap-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+}
+
+.heatmap-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.heatmap-row-header, .heatmap-col-header {
+  padding: 0.75rem 1rem;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.heatmap-row-header {
+  width: 250px;
+}
+
+.heatmap-member {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.heatmap-member img {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.heatmap-member-name {
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+
+.heatmap-row-title {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.heatmap-topic-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.topic-num {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.heatmap-cell {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.heat-square {
+  width: 100%;
+  padding-top: 100%; /* 1:1 Aspect Ratio */
+  position: relative;
+  border-radius: var(--radius-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: help;
+}
+
+.heat-square:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-sm);
+  z-index: 10;
+}
+
+.heat-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Heatmap Gradient Colors */
+.heat-0 { background-color: var(--bg-primary); }
+.heat-0 .heat-label { color: var(--text-muted); text-shadow: none; }
+.heat-1 { background-color: #c7d2fe; } /* indigo-200 */
+.heat-2 { background-color: #818cf8; } /* indigo-400 */
+.heat-3 { background-color: #4f46e5; } /* indigo-600 */
+.heat-4 { background-color: #312e81; } /* indigo-900 */
+
+@media (prefers-color-scheme: dark) {
+  .heat-1 { background-color: #3730a3; } /* indigo-800 */
+  .heat-2 { background-color: #4f46e5; } /* indigo-600 */
+  .heat-3 { background-color: #6366f1; } /* indigo-500 */
+  .heat-4 { background-color: #818cf8; } /* indigo-400 */
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  justify-content: flex-end;
+}
+
+.heatmap-legend .heat-square {
+  width: 1rem;
+  height: 1rem;
+  padding-top: 0;
+  border-radius: 0.125rem;
+}
